@@ -1,0 +1,33 @@
+### 1) Register a standard user
+POST http://127.0.0.1:5000/register
+Content-Type: application/json
+
+{
+  "username": "studentuser",
+  "password": "UserPass123!"
+}
+
+### 2) Login as standard user and copy access_token
+POST http://127.0.0.1:5000/login
+Content-Type: application/json
+
+{
+  "username": "studentuser",
+  "password": "UserPass123!"
+}
+
+### 3) Access profile with user token - allowed
+GET http://127.0.0.1:5000/profile
+Authorization: Bearer PASTE_USER_TOKEN_HERE
+
+### 4) Try admin-only delete with user token - should return 403 Forbidden
+DELETE http://127.0.0.1:5000/user/1
+Authorization: Bearer PASTE_USER_TOKEN_HERE
+
+### 5) Logout - token becomes blacklisted/revoked
+POST http://127.0.0.1:5000/logout
+Authorization: Bearer PASTE_USER_TOKEN_HERE
+
+### 6) Try profile again with revoked token - should return 401
+GET http://127.0.0.1:5000/profile
+Authorization: Bearer PASTE_USER_TOKEN_HERE
